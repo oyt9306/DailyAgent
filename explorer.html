@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyAgent Explorer</title>
+<meta name="description" content="Browse DailyAgent timelines: longitudinal users and delegation lineages with check-ins, decisions, reference actions and the 168-hour raw-record window.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b5ea7'/%3E%3Cpath d='M9 10h14M9 16h9M9 22h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/explorer.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="home" href="index.html" title="Project page">DailyAgent</a>
+    <div class="seg" role="tablist" aria-label="Suite">
+      <button role="tab" id="tab-u" aria-selected="true">Longitudinal users</button>
+      <button role="tab" id="tab-l" aria-selected="false">Delegation lineages</button>
+    </div>
+    <select id="pick" aria-label="User or lineage"></select>
+    <div class="seg" id="branches" role="tablist" aria-label="Branch" hidden></div>
+    <button class="btn tog" id="more" aria-expanded="false" aria-controls="tools">Filters</button>
+  </div>
+  <div class="tools" id="tools">
+    <input id="q" type="search" placeholder="Search text…" aria-label="Search records">
+    <div class="chips" id="chips" aria-label="Show sources"></div>
+    <label class="sel">Jump to day <select id="jump"></select></label>
+    <label class="sel">Decision <select id="dec"></select></label>
+    <label class="chk"><input type="checkbox" id="win"> 168 h window</label>
+  </div>
+  <div class="winbar" id="winbar" hidden></div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="persona" id="persona" aria-live="polite"></section>
+  <div class="legend" id="legend"></div>
+  <div id="tl" class="tl"><p class="muted">Loading…</p></div>
+</main>
+
+<dialog id="lb"><button class="x" id="lbx" aria-label="Close">&times;</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+<script src="static/explorer.js"></script>
+</body>
+</html>

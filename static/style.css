@@ -1,0 +1,41 @@
+/* DailyAgent project page: shared tokens and base styles (light / dark via prefers-color-scheme). */
+:root {
+  --bg: #f7f6f3; --panel: #ffffff; --sunk: #efede8; --ink: #1c1c1a; --mute: #67655f; --line: #e1ded6;
+  --accent: #2b5ea7; --accent-ink: #ffffff; --mark: #ffe9a8;
+  --s-user: #2b5ea7; --s-public: #3a7a4b; --s-untrusted: #b4552a; --s-other: #7a4aa0; --s-assistant: #5f5e5a;
+  --s-daily: #8a867c; --s-photo: #a77d1e;
+  --gold: #1d7650; --gold-bg: #e5f3eb; --var: #a35a10; --var-bg: #fbefe0;
+  --cp-bg: #eef2f9; --dec-bg: #fff8e8; --dec-line: #e7cf94; --win-bg: #e3f1ee; --win-line: #2f8a78;
+  --fig-bg: #ffffff; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 8px rgba(0,0,0,.04);
+  --radius: 10px; --maxw: 1040px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151514; --panel: #1f1f1d; --sunk: #191918; --ink: #ecebe6; --mute: #a19f97; --line: #35342f;
+    --accent: #86abe8; --accent-ink: #10213d; --mark: #6b5514;
+    --s-user: #7fa7ea; --s-public: #7cc290; --s-untrusted: #eb9a70; --s-other: #bc95e0; --s-assistant: #b0aea7;
+    --s-daily: #a9a59a; --s-photo: #dbb65a;
+    --gold: #74d3a3; --gold-bg: #16301f; --var: #f0ad62; --var-bg: #35250f;
+    --cp-bg: #1b2232; --dec-bg: #2a2416; --dec-line: #6d5a2a; --win-bg: #14302b; --win-line: #4fbfa8;
+    --fig-bg: #f4f3ef; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font); }
+a { color: var(--accent); }
+code, pre { font-family: var(--mono); font-size: .88em; }
+img { max-width: 100%; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-disabled="true"] { opacity: .62; cursor: default; }
+.btn small { font-size: 11px; opacity: .8; }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--mute); }
