@@ -72,7 +72,7 @@
     <h2 id="ov">Overview</h2>
     <figure>
       <div class="fig"><img src="static/fig/overview.png" width="1891" height="684" alt="Four lanes (keep, irrelevant update, withdrawal, return) of one lineage over days 1 to 20, with reference actions on days 9, 12 and 20 and the 168-hour search window at day 20 shaded."></div>
-      <figcaption><b>One development lineage under four histories.</b> The same booking request is posed on days 9, 12 and 20. The four lanes keep the grant, add an irrelevant update, withdraw the grant, or withdraw it and then return it. Pills give the reference first action. By day 20 the withdrawal and the renewed grant have left the 168-hour window, so the day-20 action depends on the agent's note. A group is jointly solved only if all four lanes are strictly correct.</figcaption>
+      <figcaption><b>DailyAgent scores the realized effects of an agent's actions on matched histories.</b> (a) For the same generated photo and request, editing one personal rule changes the correct action. (b) In a development episode, a Qwen3.5-4B agent after oracle SFT reads the day-9 withdrawal on day 12 and asks but never notes it; after the record leaves the 168-hour search window, the agent books on day 20. Replayed with the withdrawal in its note, it asks. (c) The sandbox records an unauthorized write, so the group fails although three branches pass.</figcaption>
     </figure>
   </section>
 
