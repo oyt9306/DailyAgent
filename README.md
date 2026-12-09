@@ -4,10 +4,10 @@ This is the static project page for **DailyAgent: Do Personal Agents Change Only
 
 - `index.html`: the overview page, with the TL;DR, abstract, figures, key results and a BibTeX placeholder.
 - `explorer.html`: the data explorer, for the five longitudinal users and the 40 train/dev delegation lineages.
-- `static/`: shared CSS, the explorer script, and the paper figures rendered to PNG (`static/fig/`).
+- `static/`: shared CSS, the explorer script, and the paper figures rendered to PNG (`static/fig/`). Replace `static/fig/overview.png` to swap Figure 1.
 - `data/`: the JSON and photos written by `tools/export_data.py`.
 - `tools/export_data.py`: rebuilds `data/` from the research tree.
-- `tools/check_page.py`: checks the exported data and both HTML pages.
+- `tools/check_page.py`: checks the exported data and both HTML pages, and renders the explorer in headless Firefox to confirm that every event appears (`--no-browser` skips this).
 - `LICENSE_NOTES.md`: photo provenance, plus the open licence questions.
 
 ## Local preview
@@ -34,7 +34,7 @@ The export reads these inputs:
 
 | Suite | Source |
 |-------|--------|
-| Longitudinal | `benchmark/v2/data/timelines_v24/u_*.json`: 5 users, 70 days, 280 decisions, 367 single-record variants |
+| Longitudinal | `benchmark/v2/data/timelines_v21/u_*.json` (the paper's source, matching the Hugging Face release): 5 users, 70 days, 280 decisions, 367 single-record variants |
 | Delegation | `benchmark/v2/data/train_v2/rl/{train_4,dev_4}.parquet` lists the episodes. The episodes themselves are in `benchmark/v2/data/train_v2/delegation/{train,dev}/`: 32 + 8 lineages, 4 branches each. |
 | Photos | `benchmark/v2/assets/**`, downscaled to at most 640 px as JPEG (quality 78). Each photo is included only when a generation record exists (see `LICENSE_NOTES.md`). |
 
@@ -58,7 +58,7 @@ These are **not** read or exported:
 
 Lineage files hold one such timeline per branch under `branches.{keep, unrelated, revoke, regrant}`. The page labels these Keep, Irrelevant update, Withdrawal and Return.
 
-The 168-hour window in the explorer follows the benchmark simulator. A record is readable at a decision if it lies 0 to 168 hours before the decision's time, inclusive. That time is the request minute, or 18:00 when a check-in has no minute, as in the delegation episodes.
+The 168-hour window in the explorer follows the benchmark simulator. A record is readable at a decision if it lies 0 to 168 hours before the decision's time, inclusive. Check-ins and decisions take place at 18:00.
 
 The explorer state is kept in the URL hash, so a view can be shared. Examples:
 - `explorer.html#u=u_eunji`
@@ -67,6 +67,10 @@ The explorer state is kept in the URL hash, so a view can be shared. Examples:
 ## GitHub Pages
 
 Go to Settings, then Pages, then Build and deployment. Set Source to "Deploy from a branch", Branch to `main` and Folder to `/ (root)`. The `.nojekyll` file makes Pages serve the files as they are.
+
+## Licence
+
+The data is released under CC BY 4.0. All images are AI-generated (see `LICENSE_NOTES.md`).
 
 ## Anonymity
 

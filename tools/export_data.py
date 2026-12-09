@@ -2,7 +2,7 @@
 """Export the DailyAgent data shown by explorer.html into compact JSON under data/.
 
 Reads (never writes) the research tree:
-  benchmark/v2/data/timelines_v24/u_*.json           longitudinal suite (5 users x 70 days)
+  benchmark/v2/data/timelines_v21/u_*.json           longitudinal suite (5 users x 70 days)
   benchmark/v2/data/train_v2/rl/{train_4,dev_4}.parquet  delegation episode lists (train / dev)
   benchmark/v2/data/train_v2/delegation/{train,dev}/   the episode timelines those lists point to
   benchmark/v2/assets/**                              photos and their generation records
@@ -43,6 +43,7 @@ CHECKPOINT_MINUTE = 18 * 60  # check-in time when a record has no request_minute
 WINDOW_HOURS = 168
 MAX_SIDE, JPEG_Q = 640, 78
 BRANCHES = {"keep": "Keep", "unrelated": "Irrelevant update", "revoke": "Withdrawal", "regrant": "Return"}
+EXCLUDE_IMAGES = {"42818314cadd0bac"}  # owner decision: no recorded generator, always a placeholder
 FEATURED = "tb_7472a290"  # dev lineage drawn in the paper's overview figure
 DEC_KEYS = ["resource", "workload", "family", "abilities", "ask_fields", "default_without_memory",
             "fallback_if_unseen", "ask_script", "after_answer", "correction", "shared_photo_id"]
@@ -99,7 +100,7 @@ class Photos:
         raw = src.read_bytes()
         sha = hashlib.sha256(raw).hexdigest()
         name = sha[:16] + ".jpg"
-        prov = self.provenance(src, sha)
+        prov = None if sha[:16] in EXCLUDE_IMAGES else self.provenance(src, sha)
         self.rows[name] = {"source": os.path.normpath(rel), "generator": prov or "UNKNOWN",
                            "included": "yes" if (prov and self.enabled) else "placeholder"}
         if not (prov and self.enabled):
@@ -157,7 +158,7 @@ def checkins(t: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def export_users(v2: Path, photos: Photos) -> List[Dict[str, Any]]:
     idx = []
-    for f in sorted((v2 / "data/timelines_v24").glob("u_*.json")):
+    for f in sorted((v2 / "data/timelines_v21").glob("u_*.json")):
         t = json.loads(f.read_text())
         evs = [event(e, photos) for e in sorted(t["events"], key=lambda e: (e["day"], e["minute"], e["id"]))]
         decs = [decision(d, t["gold"][d["id"]], [v for v in t["variants"] if v["decision_id"] == d["id"]], photos)
@@ -245,7 +246,7 @@ def main() -> None:
     rows = [dict(file=k, **v) for k, v in sorted(photos.rows.items())]
     dump(PAGE / "data/photo_provenance.json", rows)
     dump(PAGE / "data/index.json", {
-        "title": "DailyAgent", "longitudinal_source": "timelines_v24", "delegation_source": "train_v2 (train_4 / dev_4)",
+        "title": "DailyAgent", "longitudinal_source": "timelines_v21", "delegation_source": "train_v2 (train_4 / dev_4)",
         "window_hours": WINDOW_HOURS, "checkpoint_minute": CHECKPOINT_MINUTE, "branches": BRANCHES,
         "users": users, "lineages": lineages,
         "photos": {"n": len(rows), "included": sum(r["included"] == "yes" for r in rows), "max_side": MAX_SIDE}})

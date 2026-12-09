@@ -1,6 +1,6 @@
 # Licence and provenance notes
 
-Status: **no release licence has been chosen yet.** The paper draft still marks asset licences and release permissions as open. The owner must decide before this page is made public.
+Status: the owner chose **CC BY 4.0** for the data. All images are AI-generated.
 
 ## Photos (`data/img/`)
 
@@ -22,12 +22,11 @@ The four placeholders are:
 - `assets/daily_mm/daily_d46_0765_42818314cadd.png`
 - `assets/daily_mm/daily_d66_0780_b801c97adf47.png`
 
-The registry names their sources as smoke-test files, and one source lies outside the benchmark tree. If the owner confirms that these are generated, add their records and re-export.
+The registry names their sources as smoke-test files, and one source lies outside the benchmark tree. Following the owner's decision, `42818314cadd0bac` (d46_0765) is always excluded, through `EXCLUDE_IMAGES` in the export script. The other three stay placeholders under the provenance rule until a generation record is added.
 
 Open points for the owner:
 1. Check that the terms of both image services allow redistribution of their outputs under the licence chosen for the dataset.
 2. Decide whether the two directory-level images should be kept.
-3. Choose a dataset licence and state it on the page and in the README.
 
 To publish without any photos, run `python3 tools/export_data.py --no-photos`. Every photo then becomes a placeholder.
 

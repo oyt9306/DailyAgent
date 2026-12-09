@@ -169,7 +169,7 @@
       vs.forEach((x) => {
         h += `<div class="var">Edits ${evLink(x.event)} to: ${hl(x.t || "")}`;
         if (x.img) h += `<img class="th" loading="lazy" src="data/${esc(x.img)}" data-cap="${esc(x.f || "")}" alt="Edited photo">`;
-        else if (x.img === "") h += `<div class="ph">Photo withheld (licence unclear)</div>`;
+        else if (x.img === "") h += `<div class="ph">image unavailable</div>`;
         if (x.f) h += `<div class="fact">Interpreted fact: ${hl(x.f)}</div>`;
         h += `<div>Reference: ${refText(d, x.gold)}${evList(x.gold)}</div></div>`;
       });
@@ -188,7 +188,7 @@
     if (V.evidence[e.id]) h += `<span class="tag ev" title="${esc([...V.evidence[e.id]].join(", "))}">evidence ×${V.evidence[e.id].size}</span>`;
     if (V.edited[e.id]) h += `<span class="tag iv">edited in ${V.edited[e.id]} variant${V.edited[e.id] > 1 ? "s" : ""}</span>`;
     if (e.img) h += `<img class="th" loading="lazy" src="data/${esc(e.img)}" data-cap="${esc(e.f || "")}" alt="${esc(e.f || "Attached photo")}">`;
-    else if (e.img === "") h += `<div class="ph">Photo withheld (licence unclear)</div>`;
+    else if (e.img === "") h += `<div class="ph">image unavailable</div>`;
     if (e.f) h += `<div class="fact">${c === "daily_photo" ? "Caption" : "Interpreted fact"}: ${hl(e.f)}</div>`;
     if (e.tr) h += `<div class="fact">Transcript: ${hl(e.tr)}</div>`;
     return h;
